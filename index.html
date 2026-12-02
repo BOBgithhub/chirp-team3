@@ -11,7 +11,7 @@
     <title>Chirp</title>
     <link rel="icon" href="favicon.png" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
+    <script src="main.js" type="module"></script>
   </head>
   <body>
     <header class="site-header">
@@ -32,8 +32,9 @@
     </header>
 
     <main class="page-column">
+      <!-- POST A CHIRP CONTAINER -->
       <section class="postcard-shell" aria-labelledby="compose-title">
-        <form class="postcard" id="compose-form" novalidate>
+        <form class="chirp-form" id="compose-form" novalidate>
           <div class="postcard-title">
             <div>
               <h1 id="compose-title">WRITE A CHIRP</h1>
@@ -137,18 +138,14 @@
               ><span>Post anonymously</span>
             </label>
           </div>
-          <button
-            class="primary-button"
-            id="submit-button"
-            type="submit"
-            disabled
-          >
+          <button class="primary-button" id="submit-button" type="submit">
             SEND CHIRP
           </button>
           <p class="form-error" id="form-error" role="alert"></p>
         </form>
       </section>
 
+      <!-- SEARCH AND FILTER CONTAINER -->
       <section class="feed-tools" aria-label="Find chirps">
         <div class="search-field">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
@@ -175,9 +172,16 @@
         </div>
       </section>
 
+      <!-- CHIRPS FEED CONTAINER -->
       <section class="noticeboard" aria-labelledby="feed-heading">
         <div class="feed-heading">
           <h2 id="feed-heading">THE NOTICEBOARD</h2>
+          <div class="container">
+            <button class="load-data btn">Load Chirps</button>
+            <div class="chirps">
+              <span style="opacity: 0" class="loader">Loading...</span>
+            </div>
+          </div>
           <p id="feed-count">CHIRPS · NEWEST FIRST</p>
         </div>
         <div id="feed" class="feed" aria-busy="true">

@@ -1,15 +1,20 @@
-const url = () => `https://hyperchirp.vercel.app/api/chirps`;
-const chirpsContainer = document.querySelector(".chirps");
+const API_BASE_URL = `https://hyperchirp.vercel.app/api`;
+const chirpsContainer = document.querySelector("#feed");
+const form = document.querySelector("#compose-form");
+const submitButton = document.querySelector("#submit-button");
 const button = document.querySelector(".load-data");
 const loader = document.querySelector(".loader");
-const form = document.querySelector("#chirp-form");
-const submitButton = form.querySelector("button");
+
+let limit = 10;
 
 async function fetchChirps() {
+  const fetchUrl = `${API_BASE_URL}/chirps?limit=${limit}`;
   try {
-    const response = await fetch(url());
+    const response = await fetch(fetchUrl);
     if (!response.ok) throw new Error("http", response.status);
     const chirps = await response.json();
+    console.log("fetched chirps", chirps);
+    chirpsContainer.replaceChildren();
     renderChirps(chirps);
     loading(false);
   } catch (error) {
@@ -19,13 +24,9 @@ async function fetchChirps() {
 
 async function likeChirp(id, btn) {
   try {
-    const response = await fetch(
-      `
-            https://hyperchirp.vercel.app/api/chirps/${id}/like`,
-      {
-        method: "POST",
-      },
-    );
+    const response = await fetch(`${API_BASE_URL}/chirps/${id}/like`, {
+      method: "POST",
+    });
     if (!response.ok) throw new Error("http", response.status);
     const chirp = await response.json();
     btn.innerHTML = `❤️ ${chirp.likes}`;
@@ -52,6 +53,7 @@ function renderCard(chirp) {
 }
 
 function renderChirps(chirps) {
+  console.log(" rendering chirps", chirps);
   chirps.forEach((chirp) => {
     chirpsContainer.appendChild(renderCard(chirp));
   });
@@ -69,12 +71,6 @@ function loading(state) {
   submitButton.disabled = state;
 }
 
-function handleClick() {
-  loading(true);
-  chirpsContainer.innerHTML = "";
-  fetchChirps();
-}
-
 function handleSubmit() {
   loading(true);
   form.reset();
@@ -83,7 +79,7 @@ function handleSubmit() {
 
 async function postChirp(payload) {
   try {
-    const response = await fetch(url(), {
+    const response = await fetch(`${API_BASE_URL}/chirps`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -112,7 +108,4 @@ form.addEventListener("submit", (event) => {
   };
   loading(true);
   postChirp(payload);
-});
-button.addEventListener("click", handleClick);
-
-// BOB testing commit
+})
