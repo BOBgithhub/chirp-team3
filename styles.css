@@ -197,7 +197,8 @@ fieldset {
   background: var(--card);
 }
 
-.postcard {
+.postcard,
+.chirp-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -615,6 +616,102 @@ select {
 
 /* ========== Chirp cards ========== */
 
+.chirp {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.chirp h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Jost:SemiBold", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 2.52px;
+}
+
+.chirp > p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 27.2px;
+}
+
+.chirp img,
+.chirp-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.chirp > button {
+  min-height: 44px;
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brick);
+  font-family: "Jost:SemiBold", sans-serif;
+  font-size: 14px;
+}
+
+:root[data-theme="dark"] .chirp > button {
+  color: var(--pink);
+}
+
+.pills-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills-group .tag,
+.pills-group .sentiment {
+  min-height: 32px;
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: "Jost:SemiBold", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.5px;
+}
+
+.pills-group .tag {
+  color: var(--link);
+}
+
+.pills-group .sentiment.positive {
+  background: var(--success);
+  color: #3b2432;
+}
+
+.pills-group .sentiment.neutral {
+  background: var(--blue);
+  color: #3b2432;
+}
+
+.pills-group .sentiment.negative {
+  background: var(--pink);
+  color: #3b2432;
+}
+
+.pills-group .sentiment.chaotic {
+  background: var(--brick);
+  color: #fbf1dc;
+}
+
 .chirp-inner {
   display: flex;
   flex-direction: column;
@@ -979,8 +1076,13 @@ footer {
     gap: 4px;
   }
 
-  .postcard {
+  .postcard,
+  .chirp-form {
     padding: 20px 10px;
+  }
+
+  .chirp {
+    padding: 18px 10px;
   }
 
   .chirp-inner {
