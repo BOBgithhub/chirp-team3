@@ -108,4 +108,6 @@ form.addEventListener("submit", (event) => {
   };
   loading(true);
   postChirp(payload);
-})
+});
+
+fetchChirps();
