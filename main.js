@@ -37,19 +37,107 @@ async function likeChirp(id, btn) {
 }
 
 function renderCard(chirp) {
-  const { author_name, content, likes, id, tag, sentiment } = chirp;
-  const div = document.createElement("div");
-  div.classList.add("chirp");
-  div.innerHTML = `
-            <h3>${author_name}</h3>
-            <p>${content}</p>
-            <button data-id="${id}" class="like-btn">❤️ ${likes}</button>
-            <div class="pills-group">
-                ${tag ? `<div class="tag">#${tag}</div>` : ""}
-                ${sentiment ? `<div class="sentiment ${sentiment.toLowerCase()}">${sentiment}</div>` : ""}
-            </div>
-    `;
-  return div;
+  const { author_name, content, likes, id, tag, sentiment, created_at } = chirp;
+  console.log(chirp);
+  const article = document.createElement("article");
+  article.classList.add("chirp-card");
+
+  const inner = document.createElement("div");
+  inner.classList.add("chirp-inner");
+
+  // Header
+  const header = document.createElement("header");
+  header.classList.add("chirp-header");
+
+  const avatar = document.createElement("div");
+  avatar.classList.add("avatar");
+  const avatarInner = document.createElement("span");
+  avatarInner.classList.add("avatar-inner");
+  avatarInner.textContent = "F";
+  avatar.appendChild(avatarInner);
+
+  const authorBlock = document.createElement("div");
+  authorBlock.classList.add("author-block");
+
+  const authorName = document.createElement("h3");
+  authorName.classList.add("author-name");
+  authorName.textContent = author_name;
+
+  const time = document.createElement("time");
+  time.classList.add("chirp-time");
+  time.setAttribute("datetime", created_at);
+  time.textContent = created_at;
+
+  authorBlock.append(authorName, time);
+  header.append(avatar, authorBlock);
+
+  if (sentiment) {
+    const badge = document.createElement("span");
+    badge.classList.add("mood-badge", sentiment.toLowerCase());
+    badge.textContent = sentiment.charAt(0).toUpperCase() + sentiment.slice(1);
+    header.appendChild(badge);
+  }
+
+  // Content
+  const text = document.createElement("p");
+  text.classList.add("chirp-content");
+  text.textContent = content;
+
+  // Footer
+  const footer = document.createElement("footer");
+  footer.classList.add("chirp-footer");
+
+  if (tag) {
+    const tagEl = document.createElement("span");
+    tagEl.classList.add("chirp-tag");
+    tagEl.textContent = `#${tag}`;
+    footer.appendChild(tagEl);
+  }
+
+  const likeWrap = document.createElement("div");
+  likeWrap.classList.add("like-wrap");
+
+  const button = document.createElement("button");
+  button.classList.add("like-button");
+  button.type = "button";
+  button.dataset.id = id;
+  button.setAttribute("aria-label", `Like chirp by ${author_name}`);
+
+  const heartTarget = document.createElement("span");
+  heartTarget.classList.add("heart-target");
+
+  // SVG needs the SVG namespace
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.classList.add("heart");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute(
+    "d",
+    "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
+  );
+  svg.appendChild(path);
+  heartTarget.appendChild(svg);
+
+  const likeCount = document.createElement("span");
+  likeCount.classList.add("like-count");
+  likeCount.textContent = likes;
+
+  button.append(heartTarget, likeCount);
+
+  const likeError = document.createElement("p");
+  likeError.classList.add("like-error");
+  likeError.setAttribute("aria-live", "polite");
+
+  likeWrap.append(button, likeError);
+  footer.appendChild(likeWrap);
+
+  // Assemble
+  inner.append(header, text, footer);
+  article.appendChild(inner);
+
+  return article;
 }
 
 function renderChirps(chirps) {
