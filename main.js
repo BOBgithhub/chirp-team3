@@ -1,9 +1,10 @@
-const API_BASE_URL = `https://hyperchirp.vercel.app/api`;
+const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
 const form = document.querySelector("#compose-form");
 const submitButton = document.querySelector("#submit-button");
 const button = document.querySelector(".load-data");
 const loader = document.querySelector(".loader");
+console.log("JavaScript is running!");
 
 let limit = 10;
 
@@ -66,7 +67,7 @@ function renderCard(chirp) {
   const time = document.createElement("time");
   time.classList.add("chirp-time");
   time.setAttribute("datetime", created_at);
-  time.textContent = created_at;
+  time.textContent = formatChirpTime(created_at);
 
   authorBlock.append(authorName, time);
   header.append(avatar, authorBlock);
@@ -139,13 +140,25 @@ function renderCard(chirp) {
 
   return article;
 }
+function formatChirpTime(value) {
+  const date = new Date(value);
+  if (isNaN(date)) return value; // fallback if the date can't be parsed
+
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = date.toLocaleString("en-US", { month: "short" }).toUpperCase();
+  const year = date.getFullYear();
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+
+  return `${day} ${month} ${year} · ${hours}:${minutes}`;
+}
 
 function renderChirps(chirps) {
   console.log(" rendering chirps", chirps);
   chirps.forEach((chirp) => {
     chirpsContainer.appendChild(renderCard(chirp));
   });
-  document.querySelectorAll(".like-btn").forEach((btn) => {
+  document.querySelectorAll(".like-button").forEach((btn) => {
     btn.addEventListener("click", () => {
       likeChirp(btn.dataset.id, btn);
     });
