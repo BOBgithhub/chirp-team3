@@ -1,3 +1,4 @@
+import { hasLikedChirp, handleLikeClick } from "./likes.js";
 const API_BASE_URL = `https://hyperchirp.vercel.app/api`;
 const chirpsContainer = document.querySelector("#feed");
 const form = document.querySelector("#compose-form");
@@ -22,28 +23,17 @@ async function fetchChirps() {
   }
 }
 
-async function likeChirp(id, btn) {
-  try {
-    const response = await fetch(`${API_BASE_URL}/chirps/${id}/like`, {
-      method: "POST",
-    });
-    if (!response.ok) throw new Error("http", response.status);
-    const chirp = await response.json();
-    btn.innerHTML = `❤️ ${chirp.likes}`;
-    btn.style.disable = true;
-  } catch (error) {
-    console.error(error);
-  }
-}
+
 
 function renderCard(chirp) {
   const { author_name, content, likes, id, tag, sentiment } = chirp;
+  const alreadyLiked = hasLikedChirp(id);
   const div = document.createElement("div");
   div.classList.add("chirp");
   div.innerHTML = `
             <h3>${author_name}</h3>
             <p>${content}</p>
-            <button data-id="${id}" class="like-btn">❤️ ${likes}</button>
+            <button data-id="${id}" class="like-btn" ${alreadyLiked ? "disabled" : ""}>❤️ ${likes}</button>
             <div class="pills-group">
                 ${tag ? `<div class="tag">#${tag}</div>` : ""}
                 ${sentiment ? `<div class="sentiment ${sentiment.toLowerCase()}">${sentiment}</div>` : ""}
@@ -59,7 +49,7 @@ function renderChirps(chirps) {
   });
   document.querySelectorAll(".like-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      likeChirp(btn.dataset.id, btn);
+      handleLikeClick(btn, API_BASE_URL);
     });
   });
 }
