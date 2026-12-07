@@ -815,6 +815,7 @@ select {
   min-height: 44px;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
 }
 
@@ -869,8 +870,7 @@ select {
 }
 
 .like-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
+  cursor: default;
 }
 
 .like-error {
