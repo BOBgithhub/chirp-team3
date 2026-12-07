@@ -14,3 +14,7 @@ function saveLikedChirp(id) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(likedChirps));
   }
 }
+
+export function hasLikedChirp(id) {
+  return getLikedChirps().includes(String(id));
+}
