@@ -4,3 +4,13 @@ function getLikedChirps() {
   const saved = localStorage.getItem(STORAGE_KEY);
   return saved ? JSON.parse(saved) : [];
 }
+
+function saveLikedChirp(id) {
+  const likedChirps = getLikedChirps();
+  const chirpId = String(id);
+
+  if (!likedChirps.includes(chirpId)) {
+    likedChirps.push(chirpId);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(likedChirps));
+  }
+}
