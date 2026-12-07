@@ -1,3 +1,5 @@
+import { initForm } from "./form.js";
+
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
 const form = document.querySelector("#compose-form");
@@ -212,3 +214,4 @@ form.addEventListener("submit", (event) => {
 });
 
 fetchChirps();
+initForm();
