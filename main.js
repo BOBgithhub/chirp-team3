@@ -7,7 +7,7 @@ console.log("JavaScript is running!");
 
 let limit = 10;
 
-async function fetchChirps() {
+export async function fetchChirps() {
   const fetchUrl = `${API_BASE_URL}/chirps?limit=${limit}`;
   try {
     const response = await fetch(fetchUrl);
