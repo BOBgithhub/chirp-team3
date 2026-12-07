@@ -21,8 +21,10 @@ export function hasLikedChirp(id) {
 
 export async function handleLikeClick(btn, apiBaseUrl) {
   const chirpId = btn.dataset.id;
-  if (!chirpId || hasLikedChirp(chirpId)) return;}
+  if (!chirpId || hasLikedChirp(chirpId)) return;
 
+
+const previousText= btn.textContent;
 btn.disabled = true;
 
 
@@ -36,11 +38,14 @@ try {
       }
 
       const updatedChirp = await response.json();
-      saveLikedId(chirpId);
-      updateLikeButton(btn, updatedChirp.likes, true);
+      saveLikedChirp(chirpId);
+      btn.textContent = `❤️ ${updatedChirp.likes}`;
     } catch (error) {
       console.error("Could not like chirp:", error);
       btn.disabled = false;
       btn.textContent = previousText;
     }
-;
+}
+
+ 
+
