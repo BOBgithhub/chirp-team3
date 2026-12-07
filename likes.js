@@ -25,3 +25,22 @@ export async function handleLikeClick(btn, apiBaseUrl) {
 
 btn.disabled = true;
 
+
+try {
+      const response = await fetch(`${apiBaseUrl}/chirps/${chirpId}/like`, {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
+      const updatedChirp = await response.json();
+      saveLikedId(chirpId);
+      updateLikeButton(btn, updatedChirp.likes, true);
+    } catch (error) {
+      console.error("Could not like chirp:", error);
+      btn.disabled = false;
+      btn.textContent = previousText;
+    }
+;
