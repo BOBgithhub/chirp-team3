@@ -64,6 +64,7 @@
               name="content"
               rows="3"
               placeholder="What would you like to share?"
+              maxlength="280"
               required
             ></textarea>
             <p class="field-error" id="content-error"></p>
@@ -107,12 +108,9 @@
               <legend>MOOD · OPTIONAL</legend>
               <div class="mood-options">
                 <label class="mood-choice positive"
-                  ><input
-                    type="radio"
-                    name="sentiment"
-                    value="Positive"
-                    checked
-                  /><span>POSITIVE</span></label
+                  ><input type="radio" name="sentiment" value="Positive" /><span
+                    >POSITIVE</span
+                  ></label
                 >
                 <label class="mood-choice neutral"
                   ><input type="radio" name="sentiment" value="Neutral" /><span
