@@ -292,7 +292,10 @@ select:focus {
   padding: 11px 13px;
 }
 
-[aria-invalid="true"] {
+[aria-invalid="true"],
+input:focus[aria-invalid="true"],
+textarea:focus[aria-invalid="true"],
+select:focus[aria-invalid="true"] {
   border: 2px solid var(--brick);
   padding: 11px 13px;
 }
