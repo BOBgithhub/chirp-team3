@@ -9,7 +9,16 @@
       content="Chirp, a noticeboard for everyday thoughts."
     />
     <title>Chirp</title>
-    <link rel="icon" href="favicon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/favicons/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" type="module"></script>
   </head>
@@ -182,86 +191,7 @@
           </div>
           <p id="feed-count">CHIRPS · NEWEST FIRST</p>
         </div>
-        <div id="feed" class="feed" aria-busy="true">
-          <article class="chirp-card">
-            <div class="chirp-inner">
-              <header class="chirp-header">
-                <div class="avatar"><span class="avatar-inner">AN</span></div>
-                <div class="author-block">
-                  <h3 class="author-name">ANONYMOUS</h3>
-                  <time
-                    class="chirp-time"
-                    datetime="2026-11-29T13:25:41.345261+00:00"
-                    >23 HOURS AGO</time
-                  >
-                </div>
-                <span class="mood-badge neutral">Neutral</span>
-              </header>
-              <p class="chirp-content">Day 3 Anynomous</p>
-              <footer class="chirp-footer">
-                <span class="chirp-tag">#FED 28</span>
-                <div class="like-wrap">
-                  <button
-                    class="like-button"
-                    type="button"
-                    aria-label="Like chirp by The WiFi Router"
-                  >
-                    <span class="heart-target"
-                      ><svg
-                        class="heart"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
-                        ></path></svg></span
-                    ><span class="like-count">1</span>
-                  </button>
-                  <p class="like-error" aria-live="polite"></p>
-                </div>
-              </footer>
-            </div>
-          </article>
-          <article class="chirp-card">
-            <div class="chirp-inner">
-              <header class="chirp-header">
-                <div class="avatar"><span class="avatar-inner">U</span></div>
-                <div class="author-block">
-                  <h3 class="author-name">USER2</h3>
-                  <time
-                    class="chirp-time"
-                    datetime="2026-11-30T08:13:18.93268+00:00"
-                    >6 HOURS AGO</time
-                  >
-                </div>
-                <span class="mood-badge positive">Positive</span>
-              </header>
-              <p class="chirp-content">Test Postr</p>
-              <footer class="chirp-footer">
-                <span class="chirp-tag">#FED28</span>
-                <div class="like-wrap">
-                  <button
-                    class="like-button"
-                    type="button"
-                    aria-label="Like chirp by User2"
-                  >
-                    <span class="heart-target"
-                      ><svg
-                        class="heart"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
-                        ></path></svg></span
-                    ><span class="like-count">2</span>
-                  </button>
-                  <p class="like-error" aria-live="polite"></p>
-                </div>
-              </footer>
-            </div>
-          </article>
-        </div>
+        <div id="feed" class="feed" aria-busy="true"></div>
       </section>
 
       <footer><p>A LITTLE ROOM FOR EVERYDAY THOUGHTS.</p></footer>
