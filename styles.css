@@ -97,8 +97,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline: 0px solid var(--focus);
 }
 
 h1,
@@ -283,8 +282,6 @@ textarea::placeholder {
 textarea {
   min-height: 104px;
   resize: vertical;
-  font-size: 17px;
-  line-height: 27.2px;
 }
 
 input:focus,
@@ -386,6 +383,7 @@ select:focus {
 
 .mood-choice {
   position: relative;
+  cursor: pointer;
 }
 
 .mood-choice input {
@@ -409,8 +407,7 @@ select:focus {
 }
 
 .mood-choice input:focus-visible + span {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline: 0px solid var(--focus);
 }
 
 .mood-choice.positive input:checked + span {
@@ -533,7 +530,7 @@ select:focus {
 }
 
 .search-field {
-  min-height: 48px;
+  height: 48px;
   flex: 1;
   display: flex;
   align-items: center;
@@ -559,8 +556,7 @@ select:focus {
 }
 
 .search-field:focus-within {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  border: 2px solid var(--focus);
 }
 
 .search-field input:focus {
@@ -1030,8 +1026,7 @@ footer {
   z-index: 20;
   right: 24px;
   bottom: 24px;
-  width: 250px;
-  min-height: 100px;
+  width: 260px;
   padding: 20px;
   display: flex;
   gap: 16px;
