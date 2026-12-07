@@ -18,3 +18,10 @@ function saveLikedChirp(id) {
 export function hasLikedChirp(id) {
   return getLikedChirps().includes(String(id));
 }
+
+export async function handleLikeClick(btn, apiBaseUrl) {
+  const chirpId = btn.dataset.id;
+  if (!chirpId || hasLikedChirp(chirpId)) return;}
+
+btn.disabled = true;
+
