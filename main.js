@@ -1,4 +1,5 @@
-const API_BASE_URL = "https://hyperchirp.vercel.app/api";
+import { hasLikedChirp, handleLikeClick } from "./likes.js";
+const API_BASE_URL = `https://hyperchirp.vercel.app/api`;
 const chirpsContainer = document.querySelector("#feed");
 const form = document.querySelector("#compose-form");
 const submitButton = document.querySelector("#submit-button");
@@ -23,23 +24,11 @@ async function fetchChirps() {
   }
 }
 
-async function likeChirp(id, btn) {
-  try {
-    const response = await fetch(`${API_BASE_URL}/chirps/${id}/like`, {
-      method: "POST",
-    });
-    if (!response.ok) throw new Error("http", response.status);
-    const chirp = await response.json();
-    btn.innerHTML = `❤️ ${chirp.likes}`;
-    btn.style.disable = true;
-  } catch (error) {
-    console.error(error);
-  }
-}
+
 
 function renderCard(chirp) {
   const { author_name, content, likes, id, tag, sentiment, created_at } = chirp;
-  console.log(chirp);
+  const alreadyLiked = hasLikedChirp(id);
   const article = document.createElement("article");
   article.classList.add("chirp-card");
 
@@ -100,9 +89,12 @@ function renderCard(chirp) {
 
   const button = document.createElement("button");
   button.classList.add("like-button");
+  if (alreadyLiked) {
+    button.classList.add("liked");
+    button.disabled = true;
+  }
   button.type = "button";
   button.dataset.id = id;
-  button.setAttribute("aria-label", `Like chirp by ${author_name}`);
 
   const heartTarget = document.createElement("span");
   heartTarget.classList.add("heart-target");
@@ -160,7 +152,7 @@ function renderChirps(chirps) {
   });
   document.querySelectorAll(".like-button").forEach((btn) => {
     btn.addEventListener("click", () => {
-      likeChirp(btn.dataset.id, btn);
+      handleLikeClick(btn, API_BASE_URL);
     });
   });
 }
