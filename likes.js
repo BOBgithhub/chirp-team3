@@ -23,29 +23,24 @@ export async function handleLikeClick(btn, apiBaseUrl) {
   const chirpId = btn.dataset.id;
   if (!chirpId || hasLikedChirp(chirpId)) return;
 
+  const previousText = btn.textContent;
+  btn.disabled = true;
 
-const previousText= btn.textContent;
-btn.disabled = true;
+  try {
+    const response = await fetch(`${apiBaseUrl}/chirps/${chirpId}/like`, {
+      method: "POST",
+    });
 
-
-try {
-      const response = await fetch(`${apiBaseUrl}/chirps/${chirpId}/like`, {
-        method: "POST",
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
-      }
-
-      const updatedChirp = await response.json();
-      saveLikedChirp(chirpId);
-      btn.textContent = `❤️ ${updatedChirp.likes}`;
-    } catch (error) {
-      console.error("Could not like chirp:", error);
-      btn.disabled = false;
-      btn.textContent = previousText;
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
     }
+
+    const updatedChirp = await response.json();
+    saveLikedChirp(chirpId);
+    btn.textContent = `❤️ ${updatedChirp.likes}`;
+  } catch (error) {
+    console.error("Could not like chirp:", error);
+    btn.disabled = false;
+    btn.textContent = previousText;
+  }
 }
-
- 
-

@@ -1,12 +1,13 @@
 import { hasLikedChirp, handleLikeClick } from "./likes.js";
-const API_BASE_URL = `https://hyperchirp.vercel.app/api`;
+
+const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
 const form = document.querySelector("#compose-form");
 const submitButton = document.querySelector("#submit-button");
 const button = document.querySelector(".load-data");
 const loader = document.querySelector(".loader");
-console.log("JavaScript is running!");
 
+// Add to this if we have a 'load more' button or infinite scroll
 let limit = 10;
 
 async function fetchChirps() {
@@ -23,8 +24,6 @@ async function fetchChirps() {
     console.error(error);
   }
 }
-
-
 
 function renderCard(chirp) {
   const { author_name, content, likes, id, tag, sentiment, created_at } = chirp;
@@ -132,6 +131,7 @@ function renderCard(chirp) {
 
   return article;
 }
+
 function formatChirpTime(value) {
   const date = new Date(value);
   if (isNaN(date)) return value; // fallback if the date can't be parsed
