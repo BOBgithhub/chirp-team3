@@ -1,5 +1,11 @@
 import { hasLikedChirp, handleLikeClick } from "./likes.js";
-import { getSearchTerm, setupSearch } from "./search.js";
+import {
+  getSearchTerm,
+  getTag,
+  getLimit,
+  addTagOptions,
+  setupFilters,
+} from "./search.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
@@ -8,25 +14,31 @@ const submitButton = document.querySelector("#submit-button");
 const button = document.querySelector(".load-data");
 const loader = document.querySelector(".loader");
 
-// Add to this if we have a 'load more' button or infinite scroll
-let limit = 100;
-
 async function fetchChirps() {
-  let fetchUrl = `${API_BASE_URL}/chirps?limit=${limit}`;
+  let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
 
   const search = getSearchTerm();
   if (search) fetchUrl += `&search=${encodeURIComponent(search)}`;
 
+  const tag = getTag();
+  if (tag) fetchUrl += `&tag=${encodeURIComponent(tag)}`;
+
   try {
     const response = await fetch(fetchUrl);
-    if (!response.ok) throw new Error("http", response.status);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const chirps = await response.json();
+    addTagOptions(chirps);
     console.log("fetched chirps", chirps);
     chirpsContainer.replaceChildren();
-    renderChirps(chirps);
-    loading(false);
+    if (chirps.length === 0) {
+      chirpsContainer.textContent = "No chirps match your search.";
+    } else {
+      renderChirps(chirps);
+    }
   } catch (error) {
     console.error(error);
+  } finally {
+    loading(false);
   }
 }
 
@@ -151,7 +163,6 @@ function formatChirpTime(value) {
 }
 
 function renderChirps(chirps) {
-  console.log(" rendering chirps", chirps);
   chirps.forEach((chirp) => {
     chirpsContainer.appendChild(renderCard(chirp));
   });
@@ -208,5 +219,5 @@ form.addEventListener("submit", (event) => {
   postChirp(payload);
 });
 
-setupSearch(fetchChirps);
+setupFilters(fetchChirps);
 fetchChirps();
