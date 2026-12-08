@@ -1,4 +1,4 @@
-import { showToast } from "./toast.js";
+import { showToast } from "../toast.js";
 
 const optionsButton = document.querySelector("#more-options");
 const optionalFields = document.querySelector("#optional-fields");
