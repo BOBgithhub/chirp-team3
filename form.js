@@ -1,5 +1,4 @@
 import { showToast } from "./toast.js";
-import { fetchChirps } from "./main.js";
 
 const optionsButton = document.querySelector("#more-options");
 const optionalFields = document.querySelector("#optional-fields");
@@ -156,7 +155,7 @@ function resetForm() {
   updateContentCounter();
 }
 
-async function handleSubmit(event, API_URL) {
+async function handleSubmit(event, API_URL, fetchChirps) {
   event.preventDefault();
   if (form.getAttribute("aria-busy") === "true") return;
   clearAllErrors();
@@ -178,7 +177,7 @@ async function handleSubmit(event, API_URL) {
     if (!response.ok) {
       throw new Error(result.error || `Request failed (${response.status})`);
     }
-    handlePostSuccess(result);
+    handlePostSuccess(result, fetchChirps);
   } catch (error) {
     formError.textContent = `Error sending chirp: ${error.message}`;
   } finally {
@@ -188,15 +187,17 @@ async function handleSubmit(event, API_URL) {
   }
 }
 
-function handlePostSuccess(result) {
+function handlePostSuccess(result, fetchChirps) {
   resetForm();
   showToast();
   fetchChirps();
 }
 
-export function initForm(API_URL) {
+export function initForm(API_URL, fetchChirps) {
   optionsButton.addEventListener("click", toggleOptionalFields);
   anonymousCheckbox.addEventListener("change", handleAnonymousChange);
-  form.addEventListener("submit", (event) => handleSubmit(event, API_URL));
+  form.addEventListener("submit", (event) =>
+    handleSubmit(event, API_URL, fetchChirps)
+  );
   form.addEventListener("input", handleFormInput);
 }

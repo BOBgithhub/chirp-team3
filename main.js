@@ -160,4 +160,4 @@ function loading(state) {
 }
 
 fetchChirps();
-initForm(API_BASE_URL);
+initForm(API_BASE_URL, fetchChirps);
