@@ -1,4 +1,5 @@
 import { hasLikedChirp, handleLikeClick } from "./likes.js";
+import { getSearchTerm, setupSearch } from "./search.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
@@ -8,10 +9,14 @@ const button = document.querySelector(".load-data");
 const loader = document.querySelector(".loader");
 
 // Add to this if we have a 'load more' button or infinite scroll
-let limit = 10;
+let limit = 100;
 
 async function fetchChirps() {
-  const fetchUrl = `${API_BASE_URL}/chirps?limit=${limit}`;
+  let fetchUrl = `${API_BASE_URL}/chirps?limit=${limit}`;
+
+  const search = getSearchTerm();
+  if (search) fetchUrl += `&search=${encodeURIComponent(search)}`;
+
   try {
     const response = await fetch(fetchUrl);
     if (!response.ok) throw new Error("http", response.status);
@@ -203,4 +208,5 @@ form.addEventListener("submit", (event) => {
   postChirp(payload);
 });
 
+setupSearch(fetchChirps);
 fetchChirps();
