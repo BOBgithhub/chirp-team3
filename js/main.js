@@ -10,7 +10,6 @@ import {
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
-const loader = document.querySelector(".loader");
 
 export async function fetchChirps() {
   let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
@@ -35,8 +34,6 @@ export async function fetchChirps() {
     }
   } catch (error) {
     console.error(error);
-  } finally {
-    loading(false);
   }
 }
 
@@ -169,11 +166,6 @@ function renderChirps(chirps) {
       handleLikeClick(btn, API_BASE_URL);
     });
   });
-}
-
-function loading(state) {
-  loader.style.opacity = state ? 1 : 0;
-  button.disabled = state;
 }
 
 setupFilters(fetchChirps);
