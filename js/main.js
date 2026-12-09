@@ -7,6 +7,7 @@ import {
   addTagOptions,
   setupFilters,
 } from "./search.js";
+import { setupTheme } from "./theme.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
@@ -169,5 +170,6 @@ function renderChirps(chirps) {
 }
 
 setupFilters(fetchChirps);
+setupTheme();
 fetchChirps();
 initForm(API_BASE_URL, fetchChirps);
