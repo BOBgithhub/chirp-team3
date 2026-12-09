@@ -12,23 +12,28 @@
     <link
       rel="icon"
       type="image/png"
-      href="assets/favicons/favicon-96x96.png"
+      href="/assets/favicons/favicon-96x96.png"
       sizes="96x96"
     />
-    <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg" />
-    <link rel="shortcut icon" href="assets/favicons/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="main.js" type="module"></script>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/favicons/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/assets/favicons/site.webmanifest" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/main.js" type="module"></script>
   </head>
+
   <body>
     <header class="site-header">
       <div class="header-row">
         <a class="brand" href="/" aria-label="Chirp home">
           <img
             id="brand-image"
-            src="assets/chirp-logo-light.png"
+            src="/assets/images/chirp-logo-light.png"
             alt="Chirp"
             width="123"
             height="44"
@@ -53,7 +58,6 @@
               ><strong>CH</strong><span>POST</span></span
             >
           </div>
-
           <div class="field">
             <label for="author-name">NAME *</label>
             <input
@@ -184,10 +188,7 @@
         <div class="feed-heading">
           <h2 id="feed-heading">THE NOTICEBOARD</h2>
           <div class="container">
-            <button class="load-data btn">Load Chirps</button>
-            <div class="chirps">
-              <span style="opacity: 0" class="loader">Loading...</span>
-            </div>
+            <div class="chirps"></div>
           </div>
           <p id="feed-count">CHIRPS · NEWEST FIRST</p>
         </div>

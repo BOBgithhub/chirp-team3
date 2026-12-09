@@ -1,23 +1,37 @@
 import { hasLikedChirp, handleLikeClick } from "./likes.js";
 import { initForm } from "./form.js";
-const API_BASE_URL = `https://hyperchirp.vercel.app/api`;
-const chirpsContainer = document.querySelector("#feed");
-const button = document.querySelector(".load-data");
-const loader = document.querySelector(".loader");
-console.log("JavaScript is running!");
+import {
+  getSearchTerm,
+  getTag,
+  getLimit,
+  addTagOptions,
+  setupFilters,
+} from "./search.js";
 
-let limit = 10;
+const API_BASE_URL = "https://hyperchirp.vercel.app/api";
+const chirpsContainer = document.querySelector("#feed");
 
 export async function fetchChirps() {
-  const fetchUrl = `${API_BASE_URL}/chirps?limit=${limit}`;
+  let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
+
+  const search = getSearchTerm();
+  if (search) fetchUrl += `&search=${encodeURIComponent(search)}`;
+
+  const tag = getTag();
+  if (tag) fetchUrl += `&tag=${encodeURIComponent(tag)}`;
+
   try {
     const response = await fetch(fetchUrl);
-    if (!response.ok) throw new Error("http", response.status);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const chirps = await response.json();
+    addTagOptions(chirps);
     console.log("fetched chirps", chirps);
     chirpsContainer.replaceChildren();
-    renderChirps(chirps);
-    loading(false);
+    if (chirps.length === 0) {
+      chirpsContainer.textContent = "No chirps match your search.";
+    } else {
+      renderChirps(chirps);
+    }
   } catch (error) {
     console.error(error);
   }
@@ -129,6 +143,7 @@ function renderCard(chirp) {
 
   return article;
 }
+
 function formatChirpTime(value) {
   const date = new Date(value);
   if (isNaN(date)) return value; // fallback if the date can't be parsed
@@ -143,7 +158,6 @@ function formatChirpTime(value) {
 }
 
 function renderChirps(chirps) {
-  console.log(" rendering chirps", chirps);
   chirps.forEach((chirp) => {
     chirpsContainer.appendChild(renderCard(chirp));
   });
@@ -154,10 +168,6 @@ function renderChirps(chirps) {
   });
 }
 
-function loading(state) {
-  loader.style.opacity = state ? 1 : 0;
-  button.disabled = state;
-}
-
+setupFilters(fetchChirps);
 fetchChirps();
 initForm(API_BASE_URL, fetchChirps);
