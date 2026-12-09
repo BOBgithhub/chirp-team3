@@ -8,7 +8,7 @@ function setTheme(theme) {
   root.dataset.theme = theme;
   themeButton.textContent = otherTheme.toUpperCase();
   themeButton.setAttribute("aria-label", `Switch to ${otherTheme} theme`);
-  logo.src = `./assets/images/chirp-logo-${theme}.png`;
+  logo.src = `./assets/images/chirp-logo-${theme}.webp`;
 }
 
 function toggleTheme() {
