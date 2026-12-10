@@ -1,4 +1,4 @@
-import { showToast } from "../toast.js";
+import { showToast } from "./toast.js";
 import { removeHash, isValidImageUrl } from "./utils.js";
 
 const optionsButton = document.querySelector("#more-options");

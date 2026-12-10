@@ -68,6 +68,7 @@
 html {
   min-width: 320px;
   background: var(--page);
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -93,11 +94,15 @@ select {
   cursor: pointer;
 }
 
-button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: 0px solid var(--focus);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 h1,
@@ -346,7 +351,8 @@ select:focus[aria-invalid="true"] {
 .feed-heading p,
 .chirp-time,
 .like-count,
-.status-detail {
+.status-detail,
+.filter-chip {
   font-family: "Courier Prime:Regular", monospace;
   font-size: 12px;
   line-height: 18px;
@@ -575,10 +581,6 @@ select:focus[aria-invalid="true"] {
   width: 160px;
 }
 
-#limit-filter {
-  width: 96px;
-}
-
 select {
   appearance: none;
   padding-right: 36px;
@@ -592,6 +594,42 @@ select {
   background-repeat: no-repeat;
 }
 
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+select::picker-icon {
+  display: none;
+}
+
+option::checkmark {
+  display: none;
+}
+
+::picker(select) {
+  margin-top: 4px;
+  max-height: 320px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+}
+
+option {
+  padding: 10px 14px;
+}
+
+option:checked {
+  color: var(--link);
+}
+
+option:hover,
+option:focus-visible {
+  background: var(--link);
+  color: var(--card);
+  outline: none;
+}
+
 .noticeboard,
 .feed {
   display: flex;
@@ -599,13 +637,38 @@ select {
   gap: 16px;
 }
 
+.feed {
+  min-height: 100vh;
+}
+
+#active-filters {
+  display: flex;
+  gap: 8px;
+}
+
+#active-filters:empty {
+  display: none;
+}
+
+.filter-chip {
+  background: none;
+  border: 1px solid var(--link);
+  color: var(--link);
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
 .feed-heading {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
+.feed-heading p {
+  margin-left: auto;
+}
+
 .feed-heading h2 {
-  flex: 1;
   font-family: "Jost:SemiBold", sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -823,8 +886,13 @@ select {
 }
 
 .chirp-tag {
-  flex: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
   color: var(--link);
+  cursor: pointer;
+  margin-right: auto;
 }
 
 .like-wrap {
@@ -1070,8 +1138,13 @@ footer {
   }
 
   .feed-heading {
-    flex-direction: column;
-    gap: 4px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .feed-heading p {
+    width: 100%;
+    margin-left: 0;
   }
 
   .postcard,

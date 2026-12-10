@@ -3,15 +3,19 @@ import { initForm } from "./form.js";
 import {
   getSearchTerm,
   getTag,
-  getLimit,
   addTagOptions,
   setupFilters,
+  tagLabel,
+  showActiveFilters,
 } from "./search.js";
 import { setupTheme } from "./theme.js";
 import { renderCard, createSkeletonCard } from "./chirp-card.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
+const showMoreButton = document.querySelector("#show-more");
+let allChirps = [];
+let shown = 10;
 
 function showLoading() {
   chirpsContainer.setAttribute("aria-busy", "true");
@@ -23,7 +27,8 @@ function hideLoading() {
 }
 
 async function fetchChirps() {
-  let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
+  showActiveFilters(fetchChirps);
+  let fetchUrl = `${API_BASE_URL}/chirps?limit=100`;
 
   const search = getSearchTerm();
   if (search) fetchUrl += `&search=${encodeURIComponent(search)}`;
@@ -37,13 +42,10 @@ async function fetchChirps() {
     const response = await fetch(fetchUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const chirps = await response.json();
+    allChirps = chirps;
+    shown = 10;
     addTagOptions(chirps);
-    chirpsContainer.replaceChildren();
-    if (chirps.length === 0) {
-      chirpsContainer.textContent = "No chirps match your search.";
-    } else {
-      renderChirps(chirps);
-    }
+    showChirps();
   } catch (error) {
     console.error(error);
   } finally {
@@ -56,11 +58,35 @@ function renderChirps(chirps) {
     chirpsContainer.appendChild(renderCard(chirp));
   });
   document.querySelectorAll(".like-button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      handleLikeClick(btn, API_BASE_URL);
+    btn.addEventListener("click", async () => {
+      const likes = await handleLikeClick(btn, API_BASE_URL);
+      if (likes !== undefined) {
+        allChirps.find((chirp) => chirp.id === btn.dataset.id).likes = likes;
+      }
     });
   });
 }
+
+function showChirps() {
+  chirpsContainer.removeAttribute("aria-busy");
+  const count = Math.min(shown, allChirps.length);
+  document.querySelector("#live-status").textContent =
+    `Showing ${count} ${count === 1 ? "chirp" : "chirps"}`;
+  document.querySelector("#feed-count").textContent =
+    `${count} ${count === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
+  chirpsContainer.replaceChildren();
+  if (allChirps.length === 0) {
+    chirpsContainer.textContent = "No chirps match your search.";
+  } else {
+    renderChirps(allChirps.slice(0, shown));
+  }
+  showMoreButton.hidden = shown >= allChirps.length;
+}
+
+showMoreButton.addEventListener("click", () => {
+  shown += 10;
+  showChirps();
+});
 
 setupFilters(fetchChirps);
 setupTheme();
