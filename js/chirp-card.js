@@ -16,8 +16,44 @@ function formatChirpTime(value) {
   return `${day} ${month} ${year} · ${hours}:${minutes}`;
 }
 
+export function getInitials(name) {
+  const initials = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0] || "")
+    .join("");
+
+  return (initials || "AN").toUpperCase();
+}
+
 function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function createCardAvatar(chirp) {
+  const wrapper = document.createElement("div");
+  wrapper.classList.add("avatar");
+
+  function showInitials() {
+    wrapper.innerHTML = `<span class="avatar-inner"></span>`;
+    wrapper.querySelector(".avatar-inner").textContent = getInitials(
+      chirp.is_anonymous ? null : chirp.author_name
+    );
+  }
+
+  if (!chirp.author_avatar || chirp.is_anonymous) {
+    showInitials();
+    return wrapper;
+  }
+
+  const image = document.createElement("img");
+  image.alt = "";
+  image.src = chirp.author_avatar;
+  image.addEventListener("error", showInitials, { once: true });
+  wrapper.appendChild(image);
+
+  return wrapper;
 }
 
 function createCardMoodBadge(sentiment) {
@@ -27,13 +63,12 @@ function createCardMoodBadge(sentiment) {
   return badge;
 }
 
-function createCardHeader({ author_name, created_at, sentiment }) {
+function createCardHeader(chirp) {
+  const { author_name, created_at, sentiment } = chirp;
+
   const header = document.createElement("header");
   header.classList.add("chirp-header");
   header.innerHTML = `
-    <div class="avatar">
-      <span class="avatar-inner">F</span>
-    </div>
     <div class="author-block">
       <h3 class="author-name"></h3>
       <time class="chirp-time"></time>
@@ -45,6 +80,8 @@ function createCardHeader({ author_name, created_at, sentiment }) {
   const time = header.querySelector(".chirp-time");
   time.setAttribute("datetime", created_at);
   time.textContent = formatChirpTime(created_at);
+
+  header.prepend(createCardAvatar(chirp));
 
   if (sentiment) {
     header.appendChild(createCardMoodBadge(sentiment));
