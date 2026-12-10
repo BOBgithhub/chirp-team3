@@ -615,15 +615,15 @@ option {
   padding: 10px 14px;
 }
 
+option:checked {
+  color: var(--link);
+}
+
 option:hover,
 option:focus-visible {
   background: var(--link);
   color: var(--card);
   outline: none;
-}
-
-option:checked {
-  color: var(--link);
 }
 
 .noticeboard,
