@@ -131,3 +131,27 @@ export function renderCard(chirp) {
   article.appendChild(inner);
   return article;
 }
+
+export function createSkeletonCard() {
+  const card = document.createElement("div");
+  card.classList.add("skeleton-card");
+  card.setAttribute("aria-hidden", "true");
+  card.innerHTML = `
+    <div class="skeleton-header">
+      <span class="skeleton-circle"></span>
+      <div class="skeleton-lines">
+        <span class="skeleton-line medium"></span>
+        <span class="skeleton-line short"></span>
+      </div>
+    </div>
+    <div class="skeleton-lines">
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line medium"></span>
+    </div>
+    <div class="skeleton-footer">
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line"></span>
+    </div>
+  `;
+  return card;
+}
