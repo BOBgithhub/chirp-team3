@@ -1,6 +1,11 @@
+import logoLight from "../assets/images/chirp-logo-light.webp";
+import logoDark from "../assets/images/chirp-logo-dark.webp";
+
 const root = document.documentElement;
 const themeButton = document.querySelector("#theme-toggle");
 const logo = document.querySelector("#brand-image");
+
+const logos = { light: logoLight, dark: logoDark };
 
 export function getPreferredTheme() {
   const savedTheme = localStorage.getItem("chirpTheme");
@@ -19,7 +24,7 @@ function setTheme(theme, shouldSave = false) {
   root.dataset.theme = theme;
   themeButton.textContent = otherTheme.toUpperCase();
   themeButton.setAttribute("aria-label", `Switch to ${otherTheme} theme`);
-  logo.src = `./assets/images/chirp-logo-${theme}.webp`;
+  logo.src = logos[theme];
 
   if (shouldSave) {
     localStorage.setItem("chirpTheme", theme);
