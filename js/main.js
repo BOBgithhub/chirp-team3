@@ -89,7 +89,12 @@ function renderCard(chirp) {
   footer.classList.add("chirp-footer");
 
   if (tag) {
-    const tagEl = document.createElement("span");
+    const tagEl = document.createElement("button");
+    tagEl.setAttribute("aria-label", `Filter by tag: ${tag}`);
+    tagEl.addEventListener("click", () => {
+      document.querySelector("#tag-filter").value = tag;
+      fetchChirps();
+    });
     tagEl.classList.add("chirp-tag");
     tagEl.textContent = `#${tag}`;
     footer.appendChild(tagEl);
