@@ -96,9 +96,11 @@ function renderCard(chirp) {
     tagEl.addEventListener("click", async () => {
       document.querySelector("#tag-filter").value = tag;
       await fetchChirps();
-      document
-        .querySelector("#tag-filter")
-        .scrollIntoView({ behavior: "smooth" });
+      document.querySelector("#tag-filter").scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
     });
     tagEl.classList.add("chirp-tag");
     tagEl.textContent = tagLabel(tag);
@@ -182,10 +184,12 @@ function renderChirps(chirps) {
 }
 
 function showChirps() {
+  chirpsContainer.removeAttribute("aria-busy");
   const count = Math.min(shown, allChirps.length);
+  document.querySelector("#live-status").textContent =
+    `Showing ${count} ${count === 1 ? "chirp" : "chirps"}`;
   document.querySelector("#feed-count").textContent =
     `${count} ${count === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
-
   chirpsContainer.replaceChildren();
   if (allChirps.length === 0) {
     chirpsContainer.textContent = "No chirps match your search.";

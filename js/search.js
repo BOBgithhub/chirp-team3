@@ -37,6 +37,7 @@ function makeChip(label, clear, onChange) {
   chip.addEventListener("click", () => {
     clear();
     onChange();
+    searchInput.focus();
   });
   return chip;
 }
