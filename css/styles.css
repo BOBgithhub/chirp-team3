@@ -68,6 +68,7 @@
 html {
   min-width: 320px;
   background: var(--page);
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -597,6 +598,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: 100vh;
 }
 
 .feed-heading {
