@@ -6,8 +6,9 @@ import {
   getLimit,
   addTagOptions,
   setupFilters,
+  tagLabel,
+  showActiveFilters,
 } from "./search.js";
-import { showActiveFilters } from "./search.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
@@ -94,8 +95,7 @@ function renderCard(chirp) {
 
   if (tag) {
     const tagEl = document.createElement("button");
-    const tagText = tag.replace(/^#/, "");
-    tagEl.setAttribute("aria-label", `Filter by tag: ${tagText}`);
+    tagEl.setAttribute("aria-label", `Filter by tag: ${tagLabel(tag)}`);
     tagEl.addEventListener("click", async () => {
       document.querySelector("#tag-filter").value = tag;
       await fetchChirps();
@@ -104,7 +104,7 @@ function renderCard(chirp) {
         .scrollIntoView({ behavior: "smooth" });
     });
     tagEl.classList.add("chirp-tag");
-    tagEl.textContent = `#${tagText}`;
+    tagEl.textContent = tagLabel(tag);
     footer.appendChild(tagEl);
   }
 

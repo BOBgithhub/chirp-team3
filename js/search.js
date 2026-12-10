@@ -3,6 +3,8 @@ const tagFilter = document.querySelector("#tag-filter");
 const limitFilter = document.querySelector("#limit-filter");
 const activeFilters = document.querySelector("#active-filters");
 
+export const tagLabel = (tag) => `#${tag.replace(/^#/, "")}`;
+
 export function getSearchTerm() {
   return searchInput.value.trim();
 }
@@ -21,7 +23,7 @@ export function addTagOptions(chirps) {
 
   chirps.forEach(({ tag }) => {
     if (tag && !existing.includes(tag)) {
-      tagFilter.add(new Option(`#${tag}`, tag));
+      tagFilter.add(new Option(tagLabel(tag), tag));
       existing.push(tag);
     }
   });
@@ -54,6 +56,10 @@ export function showActiveFilters(onChange) {
     );
   if (tagFilter.value)
     activeFilters.append(
-      makeChip(`#${tagFilter.value}`, () => (tagFilter.value = ""), onChange)
+      makeChip(
+        tagLabel(tagFilter.value),
+        () => (tagFilter.value = ""),
+        onChange
+      )
     );
 }
