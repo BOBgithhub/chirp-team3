@@ -6,9 +6,11 @@ import {
   addTagOptions,
   setupFilters,
   showActiveFilters,
+  clearFilters,
 } from "./search.js";
 import { setupTheme } from "./theme.js";
 import { renderCard, createSkeletonCard } from "./chirp-card.js";
+import { createErrorState, createNoResultsState } from "./feed-states.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
@@ -23,6 +25,11 @@ function showLoading() {
 
 function hideLoading() {
   chirpsContainer.removeAttribute("aria-busy");
+}
+
+function handleClearFilters() {
+  clearFilters();
+  fetchChirps();
 }
 
 async function fetchChirps() {
@@ -46,6 +53,7 @@ async function fetchChirps() {
     addTagOptions(chirps);
     showChirps();
   } catch (error) {
+    chirpsContainer.replaceChildren(createErrorState(fetchChirps));
     console.error(error);
   } finally {
     hideLoading();
@@ -86,7 +94,7 @@ function showChirps() {
     `${count} ${count === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
   chirpsContainer.replaceChildren();
   if (allChirps.length === 0) {
-    chirpsContainer.textContent = "No chirps match your search.";
+    chirpsContainer.replaceChildren(createNoResultsState(handleClearFilters));
   } else {
     renderChirps(allChirps.slice(0, shown));
   }

@@ -58,3 +58,8 @@ export function showActiveFilters(onChange) {
       )
     );
 }
+
+export function clearFilters() {
+  searchInput.value = "";
+  tagFilter.value = "";
+}
