@@ -38,6 +38,7 @@ export async function handleLikeClick(btn, apiBaseUrl) {
     saveLikedChirp(chirpId);
     btn.classList.add("liked");
     btn.querySelector(".like-count").textContent = updatedChirp.likes;
+    return updatedChirp.likes;
   } catch (error) {
     console.error("Could not like chirp:", error);
     btn.disabled = false;

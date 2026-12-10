@@ -1,6 +1,5 @@
 const searchInput = document.querySelector("#search");
 const tagFilter = document.querySelector("#tag-filter");
-const limitFilter = document.querySelector("#limit-filter");
 const activeFilters = document.querySelector("#active-filters");
 
 export const tagLabel = (tag) => `#${tag.replace(/^#/, "")}`;
@@ -11,10 +10,6 @@ export function getSearchTerm() {
 
 export function getTag() {
   return tagFilter.value;
-}
-
-export function getLimit() {
-  return limitFilter.value;
 }
 
 // Add a dropdown option for any tag we haven't seen yet
@@ -32,7 +27,6 @@ export function addTagOptions(chirps) {
 export function setupFilters(onChange) {
   searchInput.addEventListener("change", onChange);
   tagFilter.addEventListener("change", onChange);
-  limitFilter.addEventListener("change", onChange);
 }
 
 function makeChip(label, clear, onChange) {

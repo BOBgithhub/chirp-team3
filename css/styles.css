@@ -577,10 +577,6 @@ select:focus[aria-invalid="true"] {
   width: 160px;
 }
 
-#limit-filter {
-  width: 96px;
-}
-
 select {
   appearance: none;
   padding-right: 36px;
@@ -592,6 +588,42 @@ select {
     calc(100% - 13px) 21px;
   background-size: 4px 4px;
   background-repeat: no-repeat;
+}
+
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+select::picker-icon {
+  display: none;
+}
+
+option::checkmark {
+  display: none;
+}
+
+::picker(select) {
+  margin-top: 4px;
+  max-height: 320px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+}
+
+option {
+  padding: 10px 14px;
+}
+
+option:hover,
+option:focus-visible {
+  background: var(--link);
+  color: var(--card);
+  outline: none;
+}
+
+option:checked {
+  color: var(--link);
 }
 
 .noticeboard,
@@ -1102,8 +1134,13 @@ footer {
   }
 
   .feed-heading {
-    flex-direction: column;
-    gap: 4px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .feed-heading p {
+    width: 100%;
+    margin-left: 0;
   }
 
   .postcard,

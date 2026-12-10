@@ -3,7 +3,6 @@ import { initForm } from "./form.js";
 import {
   getSearchTerm,
   getTag,
-  getLimit,
   addTagOptions,
   setupFilters,
   tagLabel,
@@ -12,10 +11,13 @@ import {
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
+const showMoreButton = document.querySelector("#show-more");
+let allChirps = [];
+let shown = 10;
 
 export async function fetchChirps() {
   showActiveFilters(fetchChirps);
-  let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
+  let fetchUrl = `${API_BASE_URL}/chirps?limit=100`;
 
   const search = getSearchTerm();
   if (search) fetchUrl += `&search=${encodeURIComponent(search)}`;
@@ -27,16 +29,10 @@ export async function fetchChirps() {
     const response = await fetch(fetchUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const chirps = await response.json();
-    document.querySelector("#feed-count").textContent =
-      `${chirps.length} ${chirps.length === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
+    allChirps = chirps;
+    shown = 10;
     addTagOptions(chirps);
-    console.log("fetched chirps", chirps);
-    chirpsContainer.replaceChildren();
-    if (chirps.length === 0) {
-      chirpsContainer.textContent = "No chirps match your search.";
-    } else {
-      renderChirps(chirps);
-    }
+    showChirps();
   } catch (error) {
     console.error(error);
   }
@@ -175,11 +171,33 @@ function renderChirps(chirps) {
     chirpsContainer.appendChild(renderCard(chirp));
   });
   document.querySelectorAll(".like-button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      handleLikeClick(btn, API_BASE_URL);
+    btn.addEventListener("click", async () => {
+      const likes = await handleLikeClick(btn, API_BASE_URL);
+      if (likes !== undefined) {
+        allChirps.find((chirp) => chirp.id === btn.dataset.id).likes = likes;
+      }
     });
   });
 }
+
+function showChirps() {
+  const count = Math.min(shown, allChirps.length);
+  document.querySelector("#feed-count").textContent =
+    `${count} ${count === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
+
+  chirpsContainer.replaceChildren();
+  if (allChirps.length === 0) {
+    chirpsContainer.textContent = "No chirps match your search.";
+  } else {
+    renderChirps(allChirps.slice(0, shown));
+  }
+  showMoreButton.hidden = shown >= allChirps.length;
+}
+
+showMoreButton.addEventListener("click", () => {
+  shown += 10;
+  showChirps();
+});
 
 setupFilters(fetchChirps);
 fetchChirps();
