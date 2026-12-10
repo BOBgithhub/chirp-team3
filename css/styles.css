@@ -601,6 +601,20 @@ select {
   min-height: 100vh;
 }
 
+#active-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-chip {
+  background: none;
+  border: 1px solid var(--link);
+  color: var(--link);
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
 .feed-heading {
   display: flex;
   gap: 12px;

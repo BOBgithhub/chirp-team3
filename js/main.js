@@ -7,11 +7,13 @@ import {
   addTagOptions,
   setupFilters,
 } from "./search.js";
+import { showActiveFilters } from "./search.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
 
 export async function fetchChirps() {
+  showActiveFilters(fetchChirps);
   let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
 
   const search = getSearchTerm();
