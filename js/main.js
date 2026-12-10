@@ -91,9 +91,12 @@ function renderCard(chirp) {
   if (tag) {
     const tagEl = document.createElement("button");
     tagEl.setAttribute("aria-label", `Filter by tag: ${tag}`);
-    tagEl.addEventListener("click", () => {
+    tagEl.addEventListener("click", async () => {
       document.querySelector("#tag-filter").value = tag;
-      fetchChirps();
+      await fetchChirps();
+      document
+        .querySelector("#tag-filter")
+        .scrollIntoView({ behavior: "smooth" });
     });
     tagEl.classList.add("chirp-tag");
     tagEl.textContent = `#${tag}`;
