@@ -347,7 +347,8 @@ select:focus[aria-invalid="true"] {
 .feed-heading p,
 .chirp-time,
 .like-count,
-.status-detail {
+.status-detail,
+.filter-chip {
   font-family: "Courier Prime:Regular", monospace;
   font-size: 12px;
   line-height: 18px;
@@ -598,6 +599,9 @@ select {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.feed {
   min-height: 100vh;
 }
 
@@ -606,22 +610,29 @@ select {
   gap: 8px;
 }
 
+#active-filters:empty {
+  display: none;
+}
+
 .filter-chip {
   background: none;
   border: 1px solid var(--link);
   color: var(--link);
-  padding: 4px 10px;
-  font: inherit;
+  padding: 2px 8px;
   cursor: pointer;
 }
 
 .feed-heading {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
+.feed-heading p {
+  margin-left: auto;
+}
+
 .feed-heading h2 {
-  flex: 1;
   font-family: "Jost:SemiBold", sans-serif;
   font-size: 12px;
   font-weight: 600;

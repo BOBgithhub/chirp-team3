@@ -26,6 +26,8 @@ export async function fetchChirps() {
     const response = await fetch(fetchUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const chirps = await response.json();
+    document.querySelector("#feed-count").textContent =
+      `${chirps.length} ${chirps.length === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
     addTagOptions(chirps);
     console.log("fetched chirps", chirps);
     chirpsContainer.replaceChildren();

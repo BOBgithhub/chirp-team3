@@ -2,7 +2,6 @@ const searchInput = document.querySelector("#search");
 const tagFilter = document.querySelector("#tag-filter");
 const limitFilter = document.querySelector("#limit-filter");
 const activeFilters = document.querySelector("#active-filters");
-const feedCount = document.querySelector("#feed-count");
 
 export function getSearchTerm() {
   return searchInput.value.trim();
@@ -57,5 +56,4 @@ export function showActiveFilters(onChange) {
     activeFilters.append(
       makeChip(`#${tagFilter.value}`, () => (tagFilter.value = ""), onChange)
     );
-  feedCount.hidden = activeFilters.children.length > 0;
 }
