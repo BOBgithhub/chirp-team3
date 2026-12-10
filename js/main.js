@@ -90,7 +90,8 @@ function renderCard(chirp) {
 
   if (tag) {
     const tagEl = document.createElement("button");
-    tagEl.setAttribute("aria-label", `Filter by tag: ${tag}`);
+    const tagText = tag.replace(/^#/, "");
+    tagEl.setAttribute("aria-label", `Filter by tag: ${tagText}`);
     tagEl.addEventListener("click", async () => {
       document.querySelector("#tag-filter").value = tag;
       await fetchChirps();
@@ -99,7 +100,7 @@ function renderCard(chirp) {
         .scrollIntoView({ behavior: "smooth" });
     });
     tagEl.classList.add("chirp-tag");
-    tagEl.textContent = `#${tag}`;
+    tagEl.textContent = `#${tagText}`;
     footer.appendChild(tagEl);
   }
 
