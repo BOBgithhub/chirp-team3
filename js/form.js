@@ -1,4 +1,5 @@
 import { showToast } from "../toast.js";
+import { removeHash, isValidImageUrl } from "./utils.js";
 
 const optionsButton = document.querySelector("#more-options");
 const optionalFields = document.querySelector("#optional-fields");
@@ -12,10 +13,6 @@ const avatarInput = document.querySelector("#author-avatar");
 const characterCount = document.querySelector("#character-count");
 
 export const MAX_CONTENT_LENGTH = 280;
-
-function removeHash(tag) {
-  return tag.startsWith("#") ? tag.slice(1) : tag;
-}
 
 function setOptionalFieldsOpen(shouldOpen) {
   optionsButton.setAttribute("aria-expanded", shouldOpen);
@@ -78,15 +75,6 @@ function getFormData() {
   if (sentiment) chirp.sentiment = sentiment;
 
   return chirp;
-}
-
-function isValidImageUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
 }
 
 function validateForm() {

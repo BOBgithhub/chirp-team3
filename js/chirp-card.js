@@ -1,35 +1,8 @@
 import { hasLikedChirp } from "./likes.js";
+import { formatChirpTime, getInitials, capitalize } from "./utils.js";
 
 const HEART_PATH =
   "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z";
-
-function formatChirpTime(value) {
-  const date = new Date(value);
-  if (isNaN(date)) return value; // fallback if the date can't be parsed
-
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = date.toLocaleString("en-US", { month: "short" }).toUpperCase();
-  const year = date.getFullYear();
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-
-  return `${day} ${month} ${year} · ${hours}:${minutes}`;
-}
-
-export function getInitials(name) {
-  const initials = String(name || "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0] || "")
-    .join("");
-
-  return (initials || "AN").toUpperCase();
-}
-
-function capitalize(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
 
 function createCardAvatar(chirp) {
   const wrapper = document.createElement("div");
