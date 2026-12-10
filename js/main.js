@@ -3,17 +3,22 @@ import { initForm } from "./form.js";
 import {
   getSearchTerm,
   getTag,
-  getLimit,
   addTagOptions,
   setupFilters,
+  tagLabel,
+  showActiveFilters,
 } from "./search.js";
 import { setupTheme } from "./theme.js";
 
 const API_BASE_URL = "https://hyperchirp.vercel.app/api";
 const chirpsContainer = document.querySelector("#feed");
+const showMoreButton = document.querySelector("#show-more");
+let allChirps = [];
+let shown = 10;
 
 export async function fetchChirps() {
-  let fetchUrl = `${API_BASE_URL}/chirps?limit=${getLimit()}`;
+  showActiveFilters(fetchChirps);
+  let fetchUrl = `${API_BASE_URL}/chirps?limit=100`;
 
   const search = getSearchTerm();
   if (search) fetchUrl += `&search=${encodeURIComponent(search)}`;
@@ -25,14 +30,10 @@ export async function fetchChirps() {
     const response = await fetch(fetchUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const chirps = await response.json();
+    allChirps = chirps;
+    shown = 10;
     addTagOptions(chirps);
-    console.log("fetched chirps", chirps);
-    chirpsContainer.replaceChildren();
-    if (chirps.length === 0) {
-      chirpsContainer.textContent = "No chirps match your search.";
-    } else {
-      renderChirps(chirps);
-    }
+    showChirps();
   } catch (error) {
     console.error(error);
   }
@@ -90,9 +91,19 @@ function renderCard(chirp) {
   footer.classList.add("chirp-footer");
 
   if (tag) {
-    const tagEl = document.createElement("span");
+    const tagEl = document.createElement("button");
+    tagEl.setAttribute("aria-label", `Filter by tag: ${tagLabel(tag)}`);
+    tagEl.addEventListener("click", async () => {
+      document.querySelector("#tag-filter").value = tag;
+      await fetchChirps();
+      document.querySelector("#tag-filter").scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+    });
     tagEl.classList.add("chirp-tag");
-    tagEl.textContent = `#${tag}`;
+    tagEl.textContent = tagLabel(tag);
     footer.appendChild(tagEl);
   }
 
@@ -163,11 +174,35 @@ function renderChirps(chirps) {
     chirpsContainer.appendChild(renderCard(chirp));
   });
   document.querySelectorAll(".like-button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      handleLikeClick(btn, API_BASE_URL);
+    btn.addEventListener("click", async () => {
+      const likes = await handleLikeClick(btn, API_BASE_URL);
+      if (likes !== undefined) {
+        allChirps.find((chirp) => chirp.id === btn.dataset.id).likes = likes;
+      }
     });
   });
 }
+
+function showChirps() {
+  chirpsContainer.removeAttribute("aria-busy");
+  const count = Math.min(shown, allChirps.length);
+  document.querySelector("#live-status").textContent =
+    `Showing ${count} ${count === 1 ? "chirp" : "chirps"}`;
+  document.querySelector("#feed-count").textContent =
+    `${count} ${count === 1 ? "CHIRP" : "CHIRPS"} · NEWEST FIRST`;
+  chirpsContainer.replaceChildren();
+  if (allChirps.length === 0) {
+    chirpsContainer.textContent = "No chirps match your search.";
+  } else {
+    renderChirps(allChirps.slice(0, shown));
+  }
+  showMoreButton.hidden = shown >= allChirps.length;
+}
+
+showMoreButton.addEventListener("click", () => {
+  shown += 10;
+  showChirps();
+});
 
 setupFilters(fetchChirps);
 setupTheme();

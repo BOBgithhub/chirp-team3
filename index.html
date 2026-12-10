@@ -171,15 +171,6 @@
           <select id="tag-filter">
             <option value="">All tags</option>
           </select>
-          <label class="visually-hidden" for="limit-filter"
-            >Chirps per page</label
-          >
-          <select id="limit-filter">
-            <option>10</option>
-            <option>25</option>
-            <option>50</option>
-            <option>100</option>
-          </select>
         </div>
       </section>
 
@@ -187,12 +178,13 @@
       <section class="noticeboard" aria-labelledby="feed-heading">
         <div class="feed-heading">
           <h2 id="feed-heading">THE NOTICEBOARD</h2>
-          <div class="container">
-            <div class="chirps"></div>
-          </div>
+          <div id="active-filters"></div>
           <p id="feed-count">CHIRPS · NEWEST FIRST</p>
         </div>
         <div id="feed" class="feed" aria-busy="true"></div>
+        <button id="show-more" type="button" class="primary-button" hidden>
+          Show more
+        </button>
       </section>
 
       <footer><p>A LITTLE ROOM FOR EVERYDAY THOUGHTS.</p></footer>
