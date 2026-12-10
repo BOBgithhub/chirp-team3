@@ -5,7 +5,6 @@ import {
   getTag,
   addTagOptions,
   setupFilters,
-  tagLabel,
   showActiveFilters,
 } from "./search.js";
 import { setupTheme } from "./theme.js";
@@ -53,9 +52,20 @@ async function fetchChirps() {
   }
 }
 
+async function filterByTag(tag) {
+  const tagFilter = document.querySelector("#tag-filter");
+  tagFilter.value = tag;
+  await fetchChirps();
+  tagFilter.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+}
+
 function renderChirps(chirps) {
   chirps.forEach((chirp) => {
-    chirpsContainer.appendChild(renderCard(chirp));
+    chirpsContainer.appendChild(renderCard(chirp, filterByTag));
   });
   document.querySelectorAll(".like-button").forEach((btn) => {
     btn.addEventListener("click", async () => {

@@ -1,5 +1,6 @@
 import { hasLikedChirp } from "./likes.js";
 import { formatChirpTime, getInitials, capitalize } from "./utils.js";
+import { tagLabel } from "./search.js";
 
 const HEART_PATH =
   "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z";
@@ -70,10 +71,13 @@ function createCardContent(content) {
   return text;
 }
 
-function createCardTag(tag) {
-  const tagEl = document.createElement("span");
+function createCardTag(tag, onTagClick) {
+  const tagEl = document.createElement("button");
+  tagEl.type = "button";
   tagEl.classList.add("chirp-tag");
-  tagEl.textContent = `#${tag}`;
+  tagEl.setAttribute("aria-label", `Filter by tag: ${tagLabel(tag)}`);
+  tagEl.textContent = tagLabel(tag);
+  tagEl.addEventListener("click", () => onTagClick(tag));
   return tagEl;
 }
 
@@ -104,19 +108,19 @@ function createCardLikeButton({ id, likes }) {
   return wrap;
 }
 
-function createCardFooter(chirp) {
+function createCardFooter(chirp, onTagClick) {
   const footer = document.createElement("footer");
   footer.classList.add("chirp-footer");
 
   if (chirp.tag) {
-    footer.appendChild(createCardTag(chirp.tag));
+    footer.appendChild(createCardTag(chirp.tag, onTagClick));
   }
   footer.appendChild(createCardLikeButton(chirp));
 
   return footer;
 }
 
-export function renderCard(chirp) {
+export function renderCard(chirp, onTagClick) {
   const article = document.createElement("article");
   article.classList.add("chirp-card");
 
@@ -125,7 +129,7 @@ export function renderCard(chirp) {
   inner.append(
     createCardHeader(chirp),
     createCardContent(chirp.content),
-    createCardFooter(chirp)
+    createCardFooter(chirp, onTagClick)
   );
 
   article.appendChild(inner);
