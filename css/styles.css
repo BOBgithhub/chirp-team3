@@ -594,9 +594,11 @@ select {
   background-repeat: no-repeat;
 }
 
-select,
-::picker(select) {
-  appearance: base-select;
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
 }
 
 select::picker-icon {
